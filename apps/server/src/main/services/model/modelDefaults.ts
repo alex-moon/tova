@@ -6,8 +6,8 @@ import type { LlmProvider } from '../llm/llmTypes';
 /** Chat model id (display id, as persisted on messages). */
 export const CHAT_MODEL = process.env.CHAT_MODEL || 'zai-org/GLM-5.3-Flash';
 
-/** Task model id; tasks always ride DeepInfra (DS4.1F is fireworks-stale). */
-export const TASK_MODEL = process.env.TASK_MODEL || 'deepseek-ai/DeepSeek-V4.1-Flash-1017';
+/** Task model id; tasks always ride DeepInfra. */
+export const TASK_MODEL = process.env.TASK_MODEL || 'deepseek-ai/DeepSeek-V4.1-Flash-1214';
 
 /** The one provider tasks may ride. */
 export const TASK_PROVIDER: LlmProvider = 'deepinfra';
@@ -22,6 +22,10 @@ export const BACKEND_IDS: Record<string, Partial<Record<LlmProvider, string>>> =
   'deepseek-ai/DeepSeek-V4.1-Flash': {
     deepinfra: 'deepseek-ai/DeepSeek-V4.1-Flash',
     fireworks: 'accounts/fireworks/models/deepseek-v4p1-flash',
+  },
+  'deepseek-ai/DeepSeek-V4.1-Flash-1214': {
+    deepinfra: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
+    fireworks: 'accounts/fireworks/models/deepseek-v4p1-flash-1214',
   },
 };
 
@@ -43,6 +47,7 @@ const CONTEXT_LENGTHS: Record<string, number> = {
   'zai-org/GLM-5.3-Flash': 1048576,
   'deepseek-ai/DeepSeek-V4.1-Flash': 1048576,
   'deepseek-ai/DeepSeek-V4.1-Flash-1017': 1048576,
+  'deepseek-ai/DeepSeek-V4.1-Flash-1214': 1048576,
 };
 
 export const contextLengthFor = (modelId: string): number | undefined => CONTEXT_LENGTHS[modelId];
@@ -63,6 +68,10 @@ const MODEL_PRICES: Record<
   },
   'deepseek-ai/DeepSeek-V4.1-Flash-1017': {
     deepinfra: { input: 0.2, output: 0.6 },
+  },
+  'deepseek-ai/DeepSeek-V4.1-Flash-1214': {
+    deepinfra: { input: 0.2, output: 0.6 },
+    fireworks: { input: 0.15, output: 0.6 },
   },
 };
 

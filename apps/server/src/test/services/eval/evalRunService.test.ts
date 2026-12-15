@@ -67,7 +67,7 @@ describe('parseModelsFlag (#225)', () => {
     });
     expect(models).toContainEqual({
       provider: 'deepinfra',
-      model: 'deepseek-ai/DeepSeek-V4.1-Flash-1017',
+      model: 'deepseek-ai/DeepSeek-V4.1-Flash-1214',
     });
     // groq is wired for single-run defaults but hosts no fixed model.
     expect(models!.every((m) => m.provider !== 'groq')).toBe(true);
