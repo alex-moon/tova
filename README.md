@@ -112,7 +112,7 @@ Required: set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_CALLBACK_U
 
 Routing pins models per function from env (#387): `CHAT_MODEL` serves chat and `TASK_MODEL` serves task steps. Chat hedges the pinned model across its known provider backends per turn — no tier classifier, no ε-exploration, no Mongo roster.
 
-1. **Pinned models** — `CHAT_MODEL` (default `zai-org/GLM-5.3-Flash`) and `TASK_MODEL` (default `deepseek-ai/DeepSeek-V4.1-Flash-1017`) are read from the environment. An unknown `CHAT_MODEL` override rides DeepInfra alone.
+1. **Pinned models** — `CHAT_MODEL` (default `zai-org/GLM-5.3-Flash`) and `TASK_MODEL` (default `deepseek-ai/DeepSeek-V4.1-Flash-1214`) are read from the environment. An unknown `CHAT_MODEL` override rides DeepInfra alone.
 2. **Hedged race** — every chat turn fires the pinned model on **all** of its known serverless providers (DeepInfra + Fireworks) concurrently; the first to yield its first token wins and the loser is aborted (completions abort losers too, so losing runs cannot double-spend on tool side effects). Tasks do not race: they pin DeepInfra.
 
 Inference runs through Mastra connectors across multiple providers. Chat responses carry `routing` metadata, and the SSE stream emits `meta`, `tool` (call and result), `delta`, `error`, and `done` events. See `docs/overview.md` for the product-level detail.
