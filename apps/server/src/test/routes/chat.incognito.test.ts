@@ -348,7 +348,6 @@ describe('Per-chat incognito flag (issue #144)', () => {
         userId: doc._id,
         title: 'chat',
         incognito,
-        messages: [],
       });
       return String(session._id);
     };

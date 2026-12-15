@@ -38,7 +38,7 @@ const seedMessage = async (
   overrides: Partial<{
     ownerId: string;
     sessionId: string;
-    role: string;
+    role: 'user' | 'assistant';
   }> = {},
 ) => {
   // Fresh owner per call so seed order never depends on side effects.

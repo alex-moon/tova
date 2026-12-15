@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import { Asset } from '../../main/models/Asset';
+import { Asset, type AssetProvenance } from '../../main/models/Asset';
 
-const createAsset = (origin?: string) =>
+const createAsset = (origin?: 'user-upload' | 'system-generated' | 'system-side') =>
   Asset.create({
     userId: new mongoose.Types.ObjectId(),
     filename: 'notes.md',
@@ -30,7 +30,7 @@ describe('Asset model origin (#66)', () => {
   });
 
   it('rejects unknown origin values', async () => {
-    await expect(createAsset('alien' as unknown as undefined)).rejects.toThrow();
+    await expect(createAsset('alien' as never)).rejects.toThrow();
   });
 });
 
@@ -42,7 +42,7 @@ describe('Asset model provenance (#252)', () => {
       key: 'u/000000000000000000000000/notes.md',
       contentType: 'text/markdown',
       size: 1,
-      provenance,
+      provenance: provenance as AssetProvenance,
     });
 
   it('reads back undefined when provenance is absent (absence preserved)', async () => {

@@ -65,7 +65,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.12.0",
     "jest": "^30.0.5",
-    "mongodb-memory-server": "^10.2.0",
+    "mongodb-memory-server": "^12.0.0",
     "prettier": "^3.9.6",
     "supertest": "^7.1.4",
     "ts-jest": "^29.4.1",
@@ -74,7 +74,10 @@
     "typescript-eslint": "^8.69.0"
   },
   "overrides": {
+    "glob": "14.0.9",
     "handlebars": "4.7.10",
+    "minimatch": "11.0.13",
+    "mongodb": "7.10.0",
     "proxy-addr": "2.0.8",
     "shell-quote": "1.11.0"
   },

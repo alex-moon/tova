@@ -105,7 +105,7 @@ export const STALE_RUNNING_MS = 5 * 60 * 1000;
 // @see #395
 export const requeueStaleTasks = async (maxAgeMs: number = STALE_RUNNING_MS): Promise<number> => {
   const stale = {
-    status: 'running',
+    status: 'running' as const,
     updatedAt: { $lt: new Date(Date.now() - maxAgeMs) },
   };
   const failed = await Task.updateMany(

@@ -11,7 +11,7 @@
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.2.1",
     "mongo-migrate-ts": "^2.0.0",
-    "mongodb": "^6.21.0",
+    "mongodb": "^7.10.0",
     "tsx": "^4.20.3"
   }
 }

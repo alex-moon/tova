@@ -33,7 +33,9 @@ describe('EvalRunRecord', () => {
   });
 
   it('rejects an unknown kind', async () => {
-    await expect(EvalRunRecord.create({ startedAt: new Date(), kind: 'alien' })).rejects.toThrow();
+    await expect(
+      EvalRunRecord.create({ startedAt: new Date(), kind: 'alien' as never }),
+    ).rejects.toThrow();
   });
 
   it('stores per-case results without subdocument ids', async () => {
@@ -52,7 +54,7 @@ describe('EvalRunRecord', () => {
 
   it('rejects an unknown status', async () => {
     await expect(
-      EvalRunRecord.create({ startedAt: new Date(), status: 'alien' }),
+      EvalRunRecord.create({ startedAt: new Date(), status: 'alien' as never }),
     ).rejects.toThrow();
   });
 
