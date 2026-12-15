@@ -1,3 +1,4 @@
+import type { Types } from 'mongoose';
 import { Task } from '../../../main/models/Task';
 import { TaskEvent } from '../../../main/models/TaskEvent';
 import { claimNextTask, enqueueTask } from '../../../main/services/task/taskService';
@@ -23,7 +24,7 @@ const enqueue = (overrides: Partial<Parameters<typeof enqueueTask>[0]> = {}) =>
     ...overrides,
   });
 
-const eventsOf = (id: unknown) => TaskEvent.find({ taskId: id }).sort({ seq: 1 });
+const eventsOf = (id: Types.ObjectId) => TaskEvent.find({ taskId: id }).sort({ seq: 1 });
 
 describe('processTaskJob sequencer loop (#254)', () => {
   it('runs steps until a text-only step completes the task', async () => {

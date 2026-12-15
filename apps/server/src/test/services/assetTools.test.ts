@@ -83,7 +83,7 @@ const createAsset = (
   userId: string,
   filename: string,
   extra: {
-    status?: string;
+    status?: 'pending' | 'ready' | 'failed';
     textExtracted?: string | null;
     markdownExtracted?: string | null;
   } = {},

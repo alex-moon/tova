@@ -1,7 +1,8 @@
+import type { Types } from 'mongoose';
 import type { CompletionOptions, NeutralCompletion } from '../../../main/services/llm/llmTypes';
 import { TASK_MODEL, TASK_PROVIDER } from '../../../main/services/model/modelDefaults';
 import { enqueueTask } from '../../../main/services/task/taskService';
-import { TaskEvent } from '../../../main/models/TaskEvent';
+import { TaskEvent, type TaskEventDocument } from '../../../main/models/TaskEvent';
 import {
   assembleTaskHistory,
   parseStepOutcome,
@@ -13,7 +14,8 @@ import {
 // Sequencer primitives: history reassembly, step parsing, one pinned step.
 // @see #254 #387
 
-const events = async (taskId: unknown) => TaskEvent.find({ taskId }).sort({ seq: 1 });
+const events = async (taskId: Types.ObjectId): Promise<TaskEventDocument[]> =>
+  TaskEvent.find({ taskId }).sort({ seq: 1 });
 
 describe('renderToolReplay (#254)', () => {
   it('renders the tool name and query', () => {
